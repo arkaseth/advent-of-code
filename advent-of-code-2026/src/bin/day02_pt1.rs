@@ -13,7 +13,7 @@ fn main() -> Result<(), std::io::Error> {
     // map_idx.insert('b', 4);
     // map_idx.insert('v', 5);
 
-    const COLORS : [char; 6]  = ['r', 'o', 'y', 'g', 'b', 'v'];
+    // const COLORS : [char; 6]  = ['r', 'o', 'y', 'g', 'b', 'v'];
 
     let mut input = String::new();
 
@@ -33,18 +33,19 @@ fn main() -> Result<(), std::io::Error> {
 
     for i in trimmed.chars() {
         // let pos = map_idx[&i];
-        let pos = COLORS.iter().position(|&x| x == i).unwrap();
+
+        // let pos = COLORS.iter().position(|&x| x == i).unwrap();
 
         // can also use match to do char -> index mapping
-        // let pos = match i {
-        //     'r' => 0,
-        //     'o' => 1,
-        //     'y' => 2,
-        //     'g' => 3,
-        //     'b' => 4,
-        //     'v' => 5,
-        //     _ => unreachable!(),
-        // };
+        let pos = match i {
+            'r' => 0,
+            'o' => 1,
+            'y' => 2,
+            'g' => 3,
+            'b' => 4,
+            'v' => 5,
+            _ => unreachable!(),
+        };
 
         if pos == curr {
             dist += 6;
